@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://turdunekov24-a11y.github.io/suyundur/sitemap.xml
