@@ -303,6 +303,13 @@ footer{background:var(--forest);color:#f5f1e8;padding:60px 5vw 25px}
 .paylogos{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .paylogos span{border:1px solid #606456;padding:4px 8px;font-size:9px;letter-spacing:.12em;color:#d2d0c6}
 
+/* google sign-in */
+.gbtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:14px;background:var(--white);border:1px solid var(--line);font-size:13px;transition:.2s}
+.gbtn:hover{border-color:var(--ink);background:#fff}
+.gbtn:disabled{opacity:.6;cursor:wait}
+.ordiv{display:flex;align-items:center;gap:12px;margin:18px 0;color:var(--muted);font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+.ordiv:before,.ordiv:after{content:"";flex:1;height:1px;background:var(--line)}
+
 /* toast */
 .toast{position:fixed;left:50%;bottom:26px;z-index:90;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#fff;padding:14px 22px;font-size:12px;letter-spacing:.04em;transition:.35s;pointer-events:none;max-width:calc(100% - 40px);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -575,11 +582,15 @@ header.scrolled{height:62px;box-shadow:0 10px 30px rgba(30,30,20,.08)}
     <div class="eyebrow kicker">Личный кабинет</div>
     <h3 id="authTitle">Добро пожаловать</h3>
     <p class="sub" id="authSub">Войдите, чтобы оформлять заказы и сохранять избранное.</p>
+    <button type="button" class="gbtn" id="googleBtn"><svg viewBox="0 0 48 48" width="18" height="18"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Войти через Google</button>
+    <div class="ordiv"><span>или по e-mail</span></div>
+    <div class="formmsg" id="googleMsg" style="margin:-8px 0 12px;text-align:center"></div>
     <div class="tabs"><button class="on" data-tab="login">Вход</button><button data-tab="register">Регистрация</button></div>
 
     <form id="loginForm" class="pane on" novalidate>
       <div class="field"><label for="lEmail">E-mail</label><input id="lEmail" type="email" autocomplete="email"><div class="err">Введите корректный e-mail</div></div>
       <div class="field"><label for="lPass">Пароль</label><div class="pw"><input id="lPass" type="password" autocomplete="current-password"><button type="button" data-toggle="lPass">Показать</button></div><div class="err">Введите пароль</div></div>
+      <p style="text-align:right;margin:-6px 0 16px"><button type="button" class="linkbtn" id="forgotBtn" style="font-size:11px;color:var(--muted)">Забыли пароль?</button></p>
       <button class="btn dark full" type="submit">Войти</button>
       <div class="formmsg" id="loginMsg"></div>
       <p style="font-size:12px;color:var(--muted);text-align:center;margin:14px 0 0">Нет аккаунта? <button type="button" class="linkbtn" data-tab="register">Зарегистрироваться</button></p>
@@ -593,26 +604,19 @@ header.scrolled{height:62px;box-shadow:0 10px 30px rgba(30,30,20,.08)}
       </div>
       <div class="field"><label for="rPass">Пароль</label><div class="pw"><input id="rPass" type="password" autocomplete="new-password"><button type="button" data-toggle="rPass">Показать</button></div><div class="meter"><i id="meter"></i></div><div class="err">Минимум 6 символов, буквы и цифры</div></div>
       <div class="field"><label for="rPass2">Повторите пароль</label><input id="rPass2" type="password" autocomplete="new-password"><div class="err">Пароли не совпадают</div></div>
-      <div class="steplabel">Куда отправить код подтверждения</div>
-      <div class="opts two">
-        <label class="opt"><input type="radio" name="chan" value="sms" checked><span><b>SMS</b><small>на телефон</small></span></label>
-        <label class="opt"><input type="radio" name="chan" value="email"><span><b>E-mail</b><small>на почту</small></span></label>
-      </div>
       <label class="check"><input type="checkbox" id="rAgree"> Я согласен(на) на обработку персональных данных и условия магазина</label>
-      <button class="btn dark full" type="submit">Получить код</button>
+      <button class="btn dark full" type="submit">Создать аккаунт</button>
       <div class="formmsg" id="regMsg"></div>
     </form>
 
     <div id="verifyPane" class="pane">
-      <p class="sub" id="vText"></p>
-      <div class="democode" id="demoCode"></div>
-      <div class="codebox" id="codebox">
-        <input inputmode="numeric" maxlength="1" aria-label="Цифра 1" autocomplete="one-time-code"><input inputmode="numeric" maxlength="1" aria-label="Цифра 2"><input inputmode="numeric" maxlength="1" aria-label="Цифра 3"><input inputmode="numeric" maxlength="1" aria-label="Цифра 4"><input inputmode="numeric" maxlength="1" aria-label="Цифра 5"><input inputmode="numeric" maxlength="1" aria-label="Цифра 6">
-      </div>
+      <div style="text-align:center;font-size:42px;margin-bottom:6px">✉️</div>
+      <p class="sub" id="vText" style="text-align:center"></p>
+      <div class="democode">Не видите письмо? Проверьте папки <b style="font:inherit;letter-spacing:0;color:inherit;font-weight:bold">«Спам»</b> и «Промоакции».</div>
+      <button class="btn dark full" type="button" id="vCheck">Я подтвердил(а) e-mail</button>
       <div class="formmsg" id="vMsg" style="text-align:center"></div>
-      <button class="btn dark full" type="button" id="vSubmit">Подтвердить</button>
-      <div class="resend"><span id="vTimer"></span><button class="linkbtn" type="button" id="vResend">Отправить код повторно</button></div>
-      <p style="text-align:center;margin:12px 0 0"><button class="linkbtn" type="button" data-tab="register">← Изменить данные</button></p>
+      <div class="resend"><span id="vTimer"></span><button class="linkbtn" type="button" id="vResend">Отправить письмо повторно</button></div>
+      <p style="text-align:center;margin:12px 0 0"><button class="linkbtn" type="button" id="vLogout">Выйти / другой e-mail</button></p>
     </div>
   </div>
 </div>
@@ -704,18 +708,34 @@ header.scrolled{height:62px;box-shadow:0 10px 30px rgba(30,30,20,.08)}
 <div class="toast" id="toast"></div>
 <button class="totop" id="totop" aria-label="Наверх">↑</button>
 
-<script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+  sendEmailVerification, sendPasswordResetEmail, updateProfile, signOut,
+  GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, addDoc, collection, query, where, getDocs,
+  serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* =========================================================
+   FIREBASE — вставьте конфигурацию своего проекта
+   (Firebase Console → Project settings → Your apps → Web app → Config)
+   Эти ключи публичные — защиту данных обеспечивают правила Firestore.
+   ========================================================= */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyClgT3kFYH9w_Zwh2LxcqCCpJlSiyo0q1U",
+  authDomain: "daniel-46f13.firebaseapp.com",
+  projectId: "daniel-46f13",
+  storageBucket: "daniel-46f13.firebasestorage.app",
+  messagingSenderId: "771171631476",
+  appId: "1:771171631476:web:a60585de355e7b541fec21"
+};
+
 /* =========================================================
    НАСТРОЙКИ МАГАЗИНА
    ========================================================= */
 const WHATSAPP_NUMBER = "996702799170"; // Номер в международном формате без +, например 996XXXXXXXXX
 const CURRENCY = "сом";
-
-// Код подтверждения при регистрации
-const CODE_LENGTH = 6, CODE_TTL_MIN = 5, RESEND_SEC = 60, MAX_TRIES = 5;
-// Пока SMS/e-mail сервис не подключён, код показывается на экране (демо-режим).
-// После подключения своего сервера поставьте false и допишите deliverCode().
-const DEMO_SHOW_CODE = true;
+const RESEND_SEC = 60; // пауза перед повторной отправкой письма
 
 // Реквизиты для оплаты — замените на свои
 const PAY_DETAILS = {
@@ -766,34 +786,56 @@ const PRODUCTS = [
 ];
 
 /* =========================================================
-   STORAGE (демо: данные хранятся в браузере — localStorage)
+   FIREBASE INIT
+   ========================================================= */
+const FB_ON = !!FIREBASE_CONFIG.apiKey;
+let auth=null, db=null;
+if(FB_ON){
+  const app=initializeApp(FIREBASE_CONFIG);
+  auth=getAuth(app); auth.languageCode="ru"; // письма на русском
+  db=getFirestore(app);
+}
+const AUTH_ERR = {
+  "auth/email-already-in-use":"Аккаунт с таким e-mail уже существует. Войдите.",
+  "auth/invalid-email":"Некорректный e-mail.",
+  "auth/weak-password":"Слишком простой пароль (минимум 6 символов).",
+  "auth/invalid-credential":"Неверный e-mail или пароль.",
+  "auth/invalid-login-credentials":"Неверный e-mail или пароль.",
+  "auth/wrong-password":"Неверный e-mail или пароль.",
+  "auth/user-not-found":"Неверный e-mail или пароль.",
+  "auth/missing-password":"Введите пароль.",
+  "auth/too-many-requests":"Слишком много попыток. Подождите немного и попробуйте снова.",
+  "auth/network-request-failed":"Нет подключения к интернету.",
+  "auth/user-disabled":"Этот аккаунт заблокирован.",
+  "auth/configuration-not-found":"Вход ещё не включён в Firebase (Authentication → Get started).",
+  "auth/operation-not-allowed":"Вход по e-mail не включён (Firebase → Authentication → Sign-in method).",
+  "auth/unauthorized-domain":"Этот сайт не добавлен в Firebase (Authentication → Settings → Authorized domains).",
+  "permission-denied":"Нет доступа к данным. Проверьте правила Firestore."
+};
+const errText = e => AUTH_ERR[e?.code] || ("Ошибка: "+(e?.code||e?.message||e));
+
+/* =========================================================
+   STATE (корзина и избранное — в браузере; аккаунт и заказы — в Firebase)
    ========================================================= */
 const LS = {
   get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},
   set(k,v){localStorage.setItem(k,JSON.stringify(v))}
 };
 const state = {
-  users: LS.get("sy_users",{}),
-  session: LS.get("sy_session",null),
+  user:null,      // пользователь Firebase Auth
+  profile:null,   // документ users/{uid} в Firestore
   cart: LS.get("sy_cart",[]),
   favs: LS.get("sy_favs",[]),
   filter:"Все", query:"", sort:"pop"
 };
-const save = () => {LS.set("sy_users",state.users);LS.set("sy_session",state.session);LS.set("sy_cart",state.cart);LS.set("sy_favs",state.favs)};
-const me = () => state.session ? state.users[state.session] : null;
+const save = () => {LS.set("sy_cart",state.cart);LS.set("sy_favs",state.favs)};
+const me = () => state.user&&state.profile ? {...state.profile,email:state.user.email,verified:state.user.emailVerified} : null;
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const money = n => n.toLocaleString("ru-RU") + " " + CURRENCY;
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const byId = id => PRODUCTS.find(p=>p.id===id);
 
-async function hash(str){
-  if(crypto?.subtle){
-    const buf = await crypto.subtle.digest("SHA-256",new TextEncoder().encode(str));
-    return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
-  }
-  let h=0;for(const c of str)h=(h*31+c.charCodeAt(0))|0;return "x"+h; // запасной вариант (file:// в старых браузерах)
-}
 
 let toastT;
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),2600)}
@@ -831,6 +873,7 @@ function toggleFav(id){
   const i=state.favs.indexOf(id);
   if(i>-1){state.favs.splice(i,1);toast("Удалено из избранного")}else{state.favs.push(id);toast("Добавлено в избранное ♥")}
   save();updateBadges();renderGrid();syncPmFav();
+  if(state.user&&state.profile){state.profile.favs=[...state.favs];updateDoc(doc(db,"users",state.user.uid),{favs:state.profile.favs}).catch(()=>{})}
 }
 function addToCart(id,qty=1){
   const it=state.cart.find(c=>c.id===id);
@@ -892,12 +935,13 @@ function updateCheckout(){
 function checkout(){
   const u=me();
   if(!u){closeAll();openAuth("login","Войдите или зарегистрируйтесь, чтобы оформить заказ.");return}
+  if(!u.verified){closeAll();showVerify();toast("Сначала подтвердите e-mail");return}
   if(!state.cart.length)return;
   $("#oName").value=u.name;$("#oPhone").value=u.phone;$("#oAddr").value=u.addr||"";$("#oComment").value="";
   $$("#payForm .field").forEach(f=>f.classList.remove("bad"));$("#payMsg").textContent="";
   updateCheckout();openLayer($("#payModal"));
 }
-function placeOrder(e){
+async function placeOrder(e){
   e.preventDefault();const u=me();if(!u)return;
   const {d,p,sub,ship,total}=calc(),n=$("#oName"),ph=$("#oPhone"),a=$("#oAddr");
   const ok=[mark(n,n.value.trim().length>=2),mark(ph,RX.phone.test(ph.value.trim())),d.addr?mark(a,a.value.trim().length>=5):true].every(Boolean);
@@ -907,11 +951,20 @@ function placeOrder(e){
     sub,ship,total,shipTBD:d.price===null,delivery:d.name,payment:p.name,payId:p.id,
     addr:d.addr?a.value.trim():"",comment:$("#oComment").value.trim(),
     status:p.id==="cash"?"Принят":"Ожидает оплаты"};
-  if(!u.addr&&order.addr)u.addr=order.addr;
+  order.name=n.value.trim();order.phone=ph.value.trim();
+  const btn=e.target.querySelector("[type=submit]");btn.disabled=true;btn.textContent="Сохраняем заказ…";
+  try{
+    await addDoc(collection(db,"orders"),{...order,uid:state.user.uid,email:state.user.email,createdAt:serverTimestamp()});
+    if(!state.profile.addr&&order.addr){state.profile.addr=order.addr;updateDoc(doc(db,"users",state.user.uid),{addr:order.addr}).catch(()=>{})}
+  }catch(err){
+    $("#payMsg").className="formmsg e";$("#payMsg").textContent="Не удалось сохранить заказ. "+errText(err);
+    btn.disabled=false;btn.textContent="Подтвердить заказ";return;
+  }
+  btn.disabled=false;btn.textContent="Подтвердить заказ";
   const lines=order.items.map(i=>`• ${i.name} × ${i.qty} — ${money(i.price*i.qty)}`);
-  const text=`Здравствуйте! Новый заказ ${order.id}\n\n${lines.join("\n")}\n\nТовары: ${money(sub)}\nДоставка: ${d.name}${d.price===null?" (по договорённости)":" — "+(ship?money(ship):"бесплатно")}\nК оплате: ${money(total)}\nОплата: ${p.name}\n\nИмя: ${n.value.trim()}\nТелефон: ${ph.value.trim()}${order.addr?"\nАдрес: "+order.addr:""}${order.comment?"\nКомментарий: "+order.comment:""}`;
+  const text=`Здравствуйте! Новый заказ ${order.id}\n\n${lines.join("\n")}\n\nТовары: ${money(sub)}\nДоставка: ${d.name}${d.price===null?" (по договорённости)":" — "+(ship?money(ship):"бесплатно")}\nК оплате: ${money(total)}\nОплата: ${p.name}\n\nИмя: ${n.value.trim()}\nТелефон: ${ph.value.trim()}\nE-mail: ${state.user.email}${order.addr?"\nАдрес: "+order.addr:""}${order.comment?"\nКомментарий: "+order.comment:""}`;
   const sent=openWA(text);
-  u.orders.unshift(order);state.cart=[];save();updateBadges();renderCart();closeAll();
+  state.cart=[];save();updateBadges();renderCart();closeAll();
   toast(sent?`Заказ ${order.id} оформлен! Мы скоро свяжемся с вами.`:`Заказ ${order.id} сохранён в кабинете. Добавьте WHATSAPP_NUMBER, чтобы заказы приходили вам.`);
 }
 
@@ -949,17 +1002,28 @@ function switchTab(t){
 function openAuth(tab="login",sub){
   switchTab(tab);
   $("#authSub").textContent=sub||"Войдите, чтобы оформлять заказы и сохранять избранное.";
-  $$("#authModal .field").forEach(f=>f.classList.remove("bad"));$("#loginMsg").textContent=$("#regMsg").textContent="";
+  $$("#authModal .field").forEach(f=>f.classList.remove("bad"));$("#loginMsg").textContent=$("#regMsg").textContent=$("#googleMsg").textContent="";
   openLayer($("#authModal"));
 }
+async function loadOrders(){
+  const box=$("#aOrders");box.innerHTML=`<p class="sub" style="text-align:center;padding:20px 0">Загружаем заказы…</p>`;
+  try{
+    const snap=await getDocs(query(collection(db,"orders"),where("uid","==",state.user.uid)));
+    const list=snap.docs.map(d=>d.data()).sort((a,b)=>b.date.localeCompare(a.date));
+    box.innerHTML=list.length?list.map(o=>`<div class="oitem"><b>${esc(o.id)} · ${money(o.total)}</b>${o.status?`<span class="status ${o.status==="Ожидает оплаты"?"wait":""}">${esc(o.status)}</span>`:""}
+      <div>${new Date(o.date).toLocaleString("ru-RU")}<br>${o.items.map(i=>esc(i.name)+" × "+i.qty).join(", ")}
+      ${o.payment?`<br>Доставка: ${esc(o.delivery)} · Оплата: ${esc(o.payment)}`:""}</div></div>`).join("")
+      :`<p class="sub" style="text-align:center;padding:20px 0">Пока нет заказов.</p>`;
+  }catch(err){box.innerHTML=`<p class="formmsg e" style="text-align:center">${esc(errText(err))}</p>`}
+}
 function openAccount(){
+  if(!FB_ON){toast("Регистрация временно недоступна");return}
   const u=me();if(!u){openAuth();return}
-  $("#avatar").textContent=u.name[0].toUpperCase();$("#accName").textContent=u.name;
-  $("#accMeta").textContent=u.email+" · с нами с "+new Date(u.created).toLocaleDateString("ru-RU");
-  $("#aOrders").innerHTML=u.orders.length?u.orders.map(o=>`<div class="oitem"><b>${o.id} · ${money(o.total)}</b>${o.status?`<span class="status ${o.status==="Ожидает оплаты"?"wait":""}">${o.status}</span>`:""}
-    <div>${new Date(o.date).toLocaleString("ru-RU")}<br>${o.items.map(i=>esc(i.name)+" × "+i.qty).join(", ")}
-    ${o.payment?`<br>Доставка: ${esc(o.delivery)} · Оплата: ${esc(o.payment)}`:""}</div></div>`).join("")
-    :`<p class="sub" style="text-align:center;padding:20px 0">Пока нет заказов.</p>`;
+  if(!u.verified){showVerify();return}
+  $("#avatar").textContent=(u.name||"?")[0].toUpperCase();$("#accName").textContent=u.name;
+  const since=u.created?.toDate?u.created.toDate():null;
+  $("#accMeta").textContent=u.email+(since?" · с нами с "+since.toLocaleDateString("ru-RU"):"");
+  loadOrders();
   $("#aFavs").innerHTML=state.favs.length?`<div class="favmini">${state.favs.map(id=>{const p=byId(id);return p?`<button data-view="${p.id}"><img src="${p.img}" alt="">${esc(p.name)}<br><span style="color:var(--muted)">${money(p.price)}</span></button>`:""}).join("")}</div>`
     :`<p class="sub" style="text-align:center;padding:20px 0">Нажмите ♥ на товаре, чтобы сохранить его здесь.</p>`;
   $("#pName").value=u.name;$("#pPhone").value=u.phone;$("#pAddr").value=u.addr||"";
@@ -980,113 +1044,162 @@ $("#rPass").addEventListener("input",e=>{
   m.style.width=(s/5*100)+"%";m.style.background=["#a63d2f","#a63d2f","#c48a3a","#8a9a4a","#4f6b43","#4f6b43"][s];
 });
 
+/* =========================================================
+   РЕГИСТРАЦИЯ / ВХОД (Firebase Authentication)
+   ========================================================= */
+let regPending=null;   // имя и телефон из формы — нужны при создании профиля
+let resendAt=0,timerI=null;
+
+function busy(btn,on,text){btn.disabled=on;if(text)btn.textContent=text}
+
 $("#regForm").addEventListener("submit",async e=>{
-  e.preventDefault();const msg=$("#regMsg");msg.className="formmsg";
+  e.preventDefault();const msg=$("#regMsg");msg.className="formmsg";msg.textContent="";
+  if(!FB_ON){msg.textContent="Регистрация временно недоступна.";msg.classList.add("e");return}
   const name=$("#rName"),phone=$("#rPhone"),email=$("#rEmail"),p1=$("#rPass"),p2=$("#rPass2");
   const ok=[mark(name,name.value.trim().length>=2),mark(phone,RX.phone.test(phone.value.trim())),mark(email,RX.email.test(email.value.trim())),
     mark(p1,p1.value.length>=6&&/\d/.test(p1.value)&&/\D/.test(p1.value)),mark(p2,p2.value===p1.value&&p2.value!=="")].every(Boolean);
   if(!ok)return;
   if(!$("#rAgree").checked){msg.textContent="Подтвердите согласие с условиями.";msg.classList.add("e");return}
-  const key=email.value.trim().toLowerCase();
-  if(state.users[key]){msg.textContent="Аккаунт с таким e-mail уже существует. Войдите.";msg.classList.add("e");return}
-  if(Object.values(state.users).some(u=>u.phone.replace(/\D/g,"")===phone.value.replace(/\D/g,""))){msg.textContent="Этот номер телефона уже зарегистрирован.";msg.classList.add("e");return}
-  const chan=e.target.chan.value;
-  pending={chan,to:chan==="sms"?phone.value.trim():key,
-    user:{name:name.value.trim(),phone:phone.value.trim(),email:key,hash:await hash(key+":"+p1.value),created:0,addr:"",orders:[],verified:chan}};
-  await sendCode();
+  const btn=e.target.querySelector("[type=submit]");busy(btn,true,"Создаём аккаунт…");
+  const info={name:name.value.trim(),phone:phone.value.trim()};regPending=info;
+  try{
+    const cred=await createUserWithEmailAndPassword(auth,email.value.trim(),p1.value);
+    await updateProfile(cred.user,{displayName:info.name});
+    await ensureProfile(cred.user);
+    await sendEmailVerification(cred.user);
+    resendAt=Date.now()+RESEND_SEC*1e3;
+    e.target.reset();$("#meter").style.width=0;
+    showVerify();
+  }catch(err){msg.textContent=errText(err);msg.classList.add("e");regPending=null}
+  busy(btn,false,"Создать аккаунт");
 });
-
-/* =========================================================
-   КОД ПОДТВЕРЖДЕНИЯ
-   ========================================================= */
-let pending=null,timerI=null;
-const boxes=()=>$$("#codebox input");
-const mask=(chan,to)=>chan==="sms"?to.replace(/\d(?=\d{2})/g,(d,i)=>i<5?d:"•"):to.replace(/^(.{2}).*(@.*)$/,"$1•••$2");
-
-// Здесь подключается реальная отправка: запрос к вашему серверу,
-// который через SMS-шлюз или почтовый сервис отправит код.
-async function deliverCode(chan,to,code){
-  // пример: await fetch("/api/send-code",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chan,to})});
-  return true;
-}
-async function sendCode(){
-  if(!pending)return;
-  // В рабочей версии код генерирует и проверяет СЕРВЕР, а не браузер.
-  const arr=new Uint32Array(1);crypto.getRandomValues(arr);
-  const code=String(arr[0]%10**CODE_LENGTH).padStart(CODE_LENGTH,"0");
-  pending.codeHash=await hash(pending.user.email+"#"+code);
-  pending.exp=Date.now()+CODE_TTL_MIN*60e3;pending.tries=0;pending.resendAt=Date.now()+RESEND_SEC*1e3;
-  await deliverCode(pending.chan,pending.to,code);
-  $("#vText").innerHTML=`Мы отправили ${CODE_LENGTH}-значный код ${pending.chan==="sms"?"в SMS на номер":"на e-mail"} <b>${esc(mask(pending.chan,pending.to))}</b>. Код действует ${CODE_TTL_MIN} минут.`;
-  $("#demoCode").style.display=DEMO_SHOW_CODE?"":"none";
-  $("#demoCode").innerHTML=`Демо-режим: ${pending.chan==="sms"?"SMS":"почтовый"}-сервис ещё не подключён.<br>Ваш код: <b>${code}</b>`;
-  boxes().forEach(b=>b.value="");$("#codebox").className="codebox";$("#vMsg").textContent="";$("#vMsg").className="formmsg";
-  $("#authSub").style.display="none";switchTab("verify");$("#authSub").style.display="none";
-  tick();clearInterval(timerI);timerI=setInterval(tick,1000);
-  setTimeout(()=>boxes()[0].focus(),300);
-}
-function tick(){
-  if(!pending){clearInterval(timerI);return}
-  const left=Math.ceil((pending.resendAt-Date.now())/1000);
-  $("#vResend").style.display=left>0?"none":"";
-  $("#vTimer").textContent=left>0?`Повторная отправка через 0:${String(left).padStart(2,"0")}`:"Не пришёл код? ";
-}
-async function verifyCode(){
-  if(!pending)return;
-  const code=boxes().map(b=>b.value).join(""),msg=$("#vMsg"),box=$("#codebox");
-  msg.className="formmsg e";
-  if(code.length<CODE_LENGTH){msg.textContent="Введите все цифры кода.";return}
-  if(Date.now()>pending.exp){msg.textContent="Срок действия кода истёк. Запросите новый.";return}
-  if(pending.tries>=MAX_TRIES){msg.textContent="Слишком много попыток. Запросите новый код.";return}
-  if(await hash(pending.user.email+"#"+code)!==pending.codeHash){
-    pending.tries++;box.classList.remove("bad");void box.offsetWidth;box.classList.add("bad");
-    msg.textContent=`Неверный код. Осталось попыток: ${MAX_TRIES-pending.tries}`;
-    boxes().forEach(b=>b.value="");boxes()[0].focus();return;
-  }
-  box.className="codebox good";msg.className="formmsg s";msg.textContent="Код подтверждён ✓";
-  const u={...pending.user,created:Date.now()};state.users[u.email]=u;state.session=u.email;
-  pending=null;clearInterval(timerI);save();updateBadges();
-  $("#regForm").reset();$("#meter").style.width=0;
-  setTimeout(()=>{closeAll();toast(`Добро пожаловать, ${u.name.split(" ")[0]}! Аккаунт подтверждён.`)},700);
-}
-$("#codebox").addEventListener("input",e=>{
-  const i=boxes().indexOf(e.target);e.target.value=e.target.value.replace(/\D/g,"").slice(-1);
-  $("#codebox").classList.remove("bad");
-  if(e.target.value&&i<CODE_LENGTH-1)boxes()[i+1].focus();
-  if(boxes().every(b=>b.value))verifyCode();
-});
-$("#codebox").addEventListener("keydown",e=>{
-  const i=boxes().indexOf(e.target);
-  if(e.key==="Backspace"&&!e.target.value&&i>0)boxes()[i-1].focus();
-  if(e.key==="ArrowLeft"&&i>0)boxes()[i-1].focus();
-  if(e.key==="ArrowRight"&&i<CODE_LENGTH-1)boxes()[i+1].focus();
-  if(e.key==="Enter")verifyCode();
-});
-$("#codebox").addEventListener("paste",e=>{
-  e.preventDefault();const d=(e.clipboardData.getData("text")||"").replace(/\D/g,"").slice(0,CODE_LENGTH);
-  boxes().forEach((b,i)=>b.value=d[i]||"");boxes()[Math.min(d.length,CODE_LENGTH-1)].focus();
-  if(d.length===CODE_LENGTH)verifyCode();
-});
-$("#vSubmit").addEventListener("click",verifyCode);
-$("#vResend").addEventListener("click",()=>{sendCode();toast("Новый код отправлен")});
 
 $("#loginForm").addEventListener("submit",async e=>{
-  e.preventDefault();const msg=$("#loginMsg");msg.className="formmsg";
+  e.preventDefault();const msg=$("#loginMsg");msg.className="formmsg";msg.textContent="";
+  if(!FB_ON){msg.textContent="Вход временно недоступен.";msg.classList.add("e");return}
   const email=$("#lEmail"),pass=$("#lPass");
   if(![mark(email,RX.email.test(email.value.trim())),mark(pass,pass.value.length>0)].every(Boolean))return;
-  const key=email.value.trim().toLowerCase(),u=state.users[key];
-  if(!u||u.hash!==await hash(key+":"+pass.value)){msg.textContent="Неверный e-mail или пароль.";msg.classList.add("e");return}
-  state.session=key;save();updateBadges();e.target.reset();closeAll();toast(`С возвращением, ${u.name.split(" ")[0]}!`);
+  const btn=e.target.querySelector("[type=submit]");busy(btn,true,"Входим…");
+  try{
+    const cred=await signInWithEmailAndPassword(auth,email.value.trim(),pass.value);
+    await ensureProfile(cred.user);
+    e.target.reset();
+    if(!cred.user.emailVerified){showVerify();}
+    else{closeAll();toast(`С возвращением, ${(state.profile?.name||"").split(" ")[0]}!`)}
+  }catch(err){msg.textContent=errText(err);msg.classList.add("e")}
+  busy(btn,false,"Войти");
 });
 
-$("#aProfile").addEventListener("submit",e=>{
-  e.preventDefault();const u=me();if(!u)return;
+$("#forgotBtn").addEventListener("click",async()=>{
+  const msg=$("#loginMsg"),email=$("#lEmail");msg.className="formmsg";
+  if(!FB_ON)return;
+  if(!mark(email,RX.email.test(email.value.trim()))){msg.textContent="Введите e-mail, на который зарегистрирован аккаунт.";msg.classList.add("e");return}
+  try{await sendPasswordResetEmail(auth,email.value.trim());msg.textContent="Если аккаунт существует, мы отправили письмо со ссылкой для смены пароля.";msg.classList.add("s")}
+  catch(err){msg.textContent=errText(err);msg.classList.add("e")}
+});
+
+/* ---------- вход через Google ---------- */
+$("#googleBtn").addEventListener("click",async()=>{
+  const msg=$("#googleMsg");msg.className="formmsg";msg.textContent="";
+  if(!FB_ON){msg.textContent="Вход временно недоступен.";msg.classList.add("e");return}
+  const btn=$("#googleBtn");btn.disabled=true;
+  const provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});
+  try{
+    const cred=await signInWithPopup(auth,provider);
+    await ensureProfile(cred.user);
+    closeAll();toast(`Добро пожаловать, ${(state.profile?.name||"").split(" ")[0]}!`);
+  }catch(err){
+    if(err.code==="auth/popup-blocked"){await signInWithRedirect(auth,provider);return} // если браузер блокирует окно
+    if(err.code!=="auth/popup-closed-by-user"&&err.code!=="auth/cancelled-popup-request"){msg.textContent=errText(err);msg.classList.add("e")}
+  }
+  btn.disabled=false;
+});
+if(FB_ON)getRedirectResult(auth).then(r=>{if(r)toast("Вы вошли через Google")}).catch(()=>{});
+
+/* ---------- подтверждение e-mail ---------- */
+function showVerify(){
+  if(!state.user)return;
+  switchTab("verify");$("#authSub").style.display="none";
+  $("#vText").innerHTML=`Мы отправили письмо со ссылкой на <b>${esc(state.user.email)}</b>.<br>Откройте письмо, перейдите по ссылке, затем вернитесь сюда и нажмите кнопку ниже.`;
+  $("#vMsg").textContent="";$("#vMsg").className="formmsg";
+  if(!$("#authModal").classList.contains("on"))openLayer($("#authModal"));
+  tick();clearInterval(timerI);timerI=setInterval(tick,1000);
+}
+function tick(){
+  const left=Math.ceil((resendAt-Date.now())/1000);
+  $("#vResend").style.display=left>0?"none":"";
+  $("#vTimer").textContent=left>0?`Повторная отправка через 0:${String(left).padStart(2,"0")}`:"Не пришло письмо? ";
+  if(!$("#verifyPane").classList.contains("on"))clearInterval(timerI);
+}
+async function checkVerified(silent){
+  if(!state.user)return false;
+  const msg=$("#vMsg");
+  try{await state.user.reload();}catch(err){if(!silent){msg.className="formmsg e";msg.textContent=errText(err)}return false}
+  if(auth.currentUser.emailVerified){
+    await auth.currentUser.getIdToken(true); // обновить токен, чтобы правила Firestore увидели подтверждение
+    state.user=auth.currentUser;
+    msg.className="formmsg s";msg.textContent="E-mail подтверждён ✓";updateBadges();
+    setTimeout(()=>{closeAll();toast(`Добро пожаловать, ${(state.profile?.name||"").split(" ")[0]}! Аккаунт подтверждён.`)},700);
+    return true;
+  }
+  if(!silent){msg.className="formmsg e";msg.textContent="E-mail ещё не подтверждён. Перейдите по ссылке из письма."}
+  return false;
+}
+$("#vCheck").addEventListener("click",()=>checkVerified(false));
+$("#vResend").addEventListener("click",async()=>{
+  try{await sendEmailVerification(state.user);resendAt=Date.now()+RESEND_SEC*1e3;tick();toast("Письмо отправлено повторно")}
+  catch(err){$("#vMsg").className="formmsg e";$("#vMsg").textContent=errText(err)}
+});
+$("#vLogout").addEventListener("click",async()=>{await signOut(auth);switchTab("login");toast("Вы вышли из аккаунта")});
+// пользователь вернулся на вкладку после клика по ссылке в письме — проверим автоматически
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&$("#verifyPane").classList.contains("on"))checkVerified(true)});
+
+/* ---------- профиль ---------- */
+// один и тот же профиль не загружаем/создаём дважды параллельно
+let profileJob=null,profileUid=null;
+function ensureProfile(user){
+  if(profileUid===user.uid&&profileJob)return profileJob;
+  profileUid=user.uid;
+  profileJob=loadProfile(user).catch(err=>{profileJob=null;throw err});
+  return profileJob;
+}
+async function loadProfile(user){
+  const ref=doc(db,"users",user.uid);
+  const snap=await getDoc(ref);
+  if(snap.exists()){state.profile=snap.data();}
+  else{
+    const p={name:regPending?.name||user.displayName||user.email.split("@")[0],phone:regPending?.phone||"",
+      email:user.email,addr:"",favs:[...state.favs],created:serverTimestamp()};
+    await setDoc(ref,p);state.profile={...p,created:null};
+  }
+  regPending=null;
+  // объединяем избранное из браузера и из аккаунта
+  const merged=[...new Set([...(state.profile.favs||[]),...state.favs])];
+  if(merged.length!==(state.profile.favs||[]).length){state.profile.favs=merged;updateDoc(ref,{favs:merged}).catch(()=>{})}
+  state.favs=merged;save();renderGrid();updateBadges();
+}
+
+if(FB_ON){
+  onAuthStateChanged(auth,async user=>{
+    state.user=user;
+    if(user){try{await ensureProfile(user)}catch(err){console.warn(err)}}
+    else{state.profile=null;profileJob=null;profileUid=null}
+    updateBadges();
+  });
+}
+
+$("#aProfile").addEventListener("submit",async e=>{
+  e.preventDefault();if(!me())return;
   const n=$("#pName"),p=$("#pPhone");
   if(![mark(n,n.value.trim().length>=2),mark(p,RX.phone.test(p.value.trim()))].every(Boolean))return;
-  u.name=n.value.trim();u.phone=p.value.trim();u.addr=$("#pAddr").value.trim();save();updateBadges();
-  $("#accName").textContent=u.name;$("#avatar").textContent=u.name[0].toUpperCase();toast("Профиль сохранён");
+  const data={name:n.value.trim(),phone:p.value.trim(),addr:$("#pAddr").value.trim()};
+  try{
+    await updateDoc(doc(db,"users",state.user.uid),data);
+    Object.assign(state.profile,data);updateBadges();
+    $("#accName").textContent=data.name;$("#avatar").textContent=data.name[0].toUpperCase();toast("Профиль сохранён");
+  }catch(err){toast(errText(err))}
 });
-$("#logoutBtn").addEventListener("click",()=>{state.session=null;save();updateBadges();closeAll();toast("Вы вышли из аккаунта")});
+$("#logoutBtn").addEventListener("click",async()=>{await signOut(auth);closeAll();toast("Вы вышли из аккаунта")});
 
 $("#contactForm").addEventListener("submit",e=>{
   e.preventDefault();const n=$("#cName"),p=$("#cPhone"),m=$("#cMsg");
